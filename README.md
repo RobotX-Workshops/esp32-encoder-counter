@@ -26,7 +26,7 @@ Connect the encoder to your ESP32 board as follows. Note that most encoders requ
 | **GND**       | `GND`       |
 | **Channel A** | `GPIO 23/3` |
 
-*Note: You can use any interrupt-capable GPIO pin on the ESP32. If you change the pin from `23`, remember to update the `ENCODER_PIN` constant in the `.ino` file.*
+*If you use a different pin, remember to update the `ENCODER_PIN` constant in the `.ino` file.*
 
 ## Setup and Installation Guide
 
@@ -46,16 +46,19 @@ Before you can upload the sketch, you need to teach the Arduino IDE how to work 
 
 ### Part 2: Upload the Sketch
 
-1.  **Connect the Hardware:** Wire your encoder to the ESP32 as shown in the "Wiring Instructions" section above. Connect the ESP32 to your computer with the USB cable.
+1.  **Connect Hardware:** Wire your encoder to the ESP32 as shown in the "Wiring Instructions" section above. Connect the ESP32 to your computer with the USB cable.
 
-2.  **Select the Board:** Go to `Tools > Board > ESP32 Arduino` and select the specific board you are using. `DOIT ESP32 DEVKIT V1` is a common and often compatible choice if you are unsure.
+2.  **Select Board:** In the Arduino IDE, go to `Tools > Board > ESP32 Arduino` and select **`ESP32S3 Dev Module`**.
 
-3.  **Select the Port:** Go to `Tools > Port` and select the serial port for your device. It will look like `COM3` on Windows or `/dev/cu.usbserial-XXXX` on macOS/Linux.
-    * **Troubleshooting:** If no port appears, you may need to install a driver for the USB-to-serial chip on your board (commonly CP210x or CH340).
+3.  **Configure Board Settings:** With the board selected, go back to the `Tools` menu and ensure the following settings are active. **This is the most critical step for serial communication to work on ESP32-S3 boards.**
+    * **USB Mode:** `USB-OTG (TinyUSB)`
+    * **USB CDC on Boot:** `Enabled`
 
-4.  **Upload:** Open the `esp32_single_encoder.ino` file. Click the "Upload" button (the right-pointing arrow).
+4.  **Select Port:** Go to `Tools > Port` and select the serial port for your device (e.g., `/dev/ttyACM0` or `COM3`).
 
-5.  **Monitor Output:** Once the upload is complete, open the Serial Monitor (`Tools > Serial Monitor`) and set the baud rate in the bottom-right corner to **115200**. As you turn the encoder, you will see the pulse count increase.
+5.  **Upload:** Open the `esp32_single_encoder.ino` file. Click the "Upload" button (the right-pointing arrow).
+
+6.  **Monitor Output:** Once the upload is complete, open the Serial Monitor (`Tools > Serial Monitor`) and set the baud rate in the bottom-right corner to **115200**. You should now see the output. You may need to press the "RST" button on the board after opening the monitor.
 
 ## License
 

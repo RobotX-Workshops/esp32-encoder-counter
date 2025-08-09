@@ -70,9 +70,16 @@ SinglePinEncoder myEncoder(ENCODER_PIN);
 
 void setup() {
   Serial.begin(115200);
-  delay(1000); 
+
+  // Wait for the Serial Monitor to connect.
+  // This is required for boards with native USB, like the ESP32-S3.
+  // We add a 4-second timeout so the board doesn't hang forever if not connected to a PC.
+  long startTime = millis();
+  while (!Serial && millis() - startTime < 4000) {
+    // wait for serial port to connect.
+  }
   
-  Serial.println("ESP32 Single Pin Encoder Test");
+  Serial.println("\n--- ESP32 Single Pin Encoder Test ---");
   myEncoder.begin();
   myEncoder.reset();
   Serial.println("Encoder initialized.");
