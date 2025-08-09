@@ -1,41 +1,19 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
+# Arduino IDE temporary files and build artifacts
 *.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
 *.a
-*.lib
+*.so
+*.elf
+*.bin
+*.hex
+*.eep
+*.lss
+*.sym
+*.map
+build.*
+*~
+*.tmp
+*.bak
+*.log
 
-# Executables
-*.exe
-*.out
-*.app
-
-# debug information files
-*.dwo
+# Local user-specific configuration
+*.local
